@@ -1,0 +1,52 @@
+/* ─── Modifier Adhérant Page ──────────────────────────────────── */
+
+/* Center the form card */
+:host ::ng-deep .col-lg-12 {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Card refinement */
+:host ::ng-deep .card {
+    border-radius: 14px !important;
+    overflow: hidden;
+}
+
+/* Card header accent */
+:host ::ng-deep .card::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(135deg, #0ab39c, #099885);
+}
+
+/* Form field spacing */
+:host ::ng-deep .row.gy-4>div {
+    margin-bottom: 0.25rem;
+}
+
+/* Labels */
+:host ::ng-deep .form-label {
+    font-weight: 500;
+    color: #495057;
+    font-size: 0.85rem;
+}
+
+/* Inputs focus */
+:host ::ng-deep .form-control:focus {
+    border-color: #0ab39c !important;
+    box-shadow: 0 0 0 3px rgba(10, 179, 156, .12) !important;
+}
+
+/* Submit button area */
+:host ::ng-deep .text-end {
+    padding-top: 0.5rem;
+}
+
+:host ::ng-deep .btn-success {
+    padding: 0.55rem 2rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}

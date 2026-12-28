@@ -1,0 +1,72 @@
+/* ─── List Admin Page ────────────────────────────────────────── */
+
+/* Page header area */
+:host ::ng-deep .page-title-box {
+    margin-bottom: 1.5rem;
+}
+
+/* Action bar (search + add button) */
+:host ::ng-deep .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+/* Add button enhancement */
+:host ::ng-deep .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Table container */
+:host ::ng-deep .table-responsive {
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+}
+
+/* Row actions — align buttons */
+:host ::ng-deep td .btn+.btn {
+    margin-left: 0.35rem;
+}
+
+/* Action buttons group with icons */
+:host ::ng-deep td .btn-success,
+:host ::ng-deep td .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+}
+
+/* Status badge (role) */
+:host ::ng-deep .badge {
+    padding: 0.4em 0.75em;
+    font-size: 0.75rem;
+}
+
+/* Empty state row */
+:host ::ng-deep tbody tr td[colspan] {
+    text-align: center;
+    padding: 3rem 1rem !important;
+    color: #878a99;
+    font-style: italic;
+}
+
+/* Modal form spacing */
+:host ::ng-deep .modal-body .form-group {
+    margin-bottom: 1rem;
+}
+
+:host ::ng-deep .modal-body .form-group label {
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    color: #495057;
+}

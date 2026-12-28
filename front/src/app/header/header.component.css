@@ -1,0 +1,128 @@
+/* Header fixe et transparent */
+.header-fixed,
+.header,
+.header.is-sticky,
+.header.header-sticky,
+.header.header-transparent {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background-color: #1a1a2e !important;
+}
+
+/* Logo */
+.nav-brand img {
+  display: none !important;
+}
+
+.nav-brand img.main-logo {
+  display: inline-block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+
+.header.is-sticky .nav-brand img,
+.header.header-sticky .nav-brand img,
+.header-fixed .nav-brand img {
+  display: none !important;
+}
+
+.header.is-sticky .nav-brand img.main-logo,
+.header.header-sticky .nav-brand img.main-logo,
+.header-fixed .nav-brand img.main-logo {
+  display: inline-block !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Menu links */
+.nav-menu>li>a,
+.nav-menu>li>a span,
+.nav-menu-social>li>a,
+.mobile_nav a,
+.header i {
+  color: #ffffff !important;
+  text-decoration: none;
+  padding: 10px 15px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.nav-menu>li>a:hover {
+  border-bottom: 2px solid #ffcc00;
+  /* couleur du soulignement au hover */
+  color: #ffcc00 !important;
+}
+
+/* Active page effect */
+.nav-menu>li.active>a {
+  border-bottom: 2px solid #ffcc00;
+  /* couleur du soulignement après clic */
+  color: #ffcc00 !important;
+}
+
+/* Menu social */
+.nav-menu-social>li>a {
+  transition: all 0.3s ease;
+}
+
+.nav-menu-social>li>a:hover {
+  color: #ffcc00 !important;
+}
+
+/* Responsive mobile */
+.mobile_nav {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .mobile_nav {
+    display: block;
+  }
+}
+
+/* Body padding for fixed header */
+body {
+  padding-top: 80px;
+}
+
+/* Footer styles */
+footer {
+  background-color: #1a1a2e !important;
+  color: #ffffff !important;
+}
+
+footer a,
+footer i {
+  color: #ffffff !important;
+}
+
+/* Supprimer transition globale pour header */
+.header,
+.header * {
+  transition: none !important;
+  filter: none !important;
+}
+
+/* Pour tous les logos */
+.logo {
+  width: 200px;
+  /* largeur souhaitée */
+  height: auto;
+  /* pour garder les proportions */
+}
+
+/* Ou seulement pour le logo principal */
+.logo.main-logo {
+  width: 200px;
+  /* tu peux augmenter cette valeur */
+  height: auto;
+}

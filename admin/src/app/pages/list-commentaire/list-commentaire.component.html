@@ -1,0 +1,125 @@
+<div id="layout-wrapper">
+
+  <app-header></app-header>
+  <app-menu></app-menu>
+
+  <div class="vertical-overlay"></div>
+
+
+  <div class="main-content">
+
+    <div class="page-content">
+      <div class="container-fluid px-0">
+
+        <div class="row">
+          <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+              <h4 class="mb-sm-0">Commentaires</h4>
+
+              <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                  <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                  <li class="breadcrumb-item active">Liste des Commentaires</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-wrap w-100">
+          <div class="card card-soft w-100">
+
+            <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <h5 class="mb-0">Liste des Commentaires</h5>
+
+              <div class="input-group searchbar" style="max-width: 520px;">
+                <span class="input-group-text">🔎</span>
+                <input class="form-control"
+                       [(ngModel)]="searchText"
+                       (input)="search()"
+                       placeholder="Rechercher (commentaire / adhérant / annonce)">
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div *ngIf="loading" class="alert alert-info m-0">Loading...</div>
+
+              <div class="table-responsive" *ngIf="!loading">
+                <table class="table table-bordered table-striped align-middle w-100">
+                  <thead>
+                    <tr>
+                      <th style="width:80px">ID</th>
+                      <th>Commentaire</th>
+                      <th>Adhérant</th>
+                      <th>Annonce</th>
+                      <th style="width:160px">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr *ngFor="let c of filtered; trackBy: trackById">
+                      <td>{{ c.id }}</td>
+                      <td>{{ c.comment }}</td>
+                      <td>{{ c.adherant?.nom }} {{ c.adherant?.prenom }}</td>
+                      <td>{{ c.annonces?.nom }}</td>
+                      <td>
+                       
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger"
+                                (click)="deleteCommentaire(c.id)">
+                          Supprimer
+                        </button>
+                      </td>
+                    </tr>
+
+                    <tr *ngIf="filtered.length === 0">
+                      <td colspan="5" class="text-center text-muted">Aucun résultat</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="modal fade show"
+               tabindex="-1"
+               style="display:block; background: rgba(0,0,0,.5);"
+               *ngIf="showEdit">
+
+            <div class="modal-dialog">
+              <div class="modal-content">
+
+                <div class="modal-header">
+                  <h5 class="modal-title">Modifier Commentaire</h5>
+                  <button type="button" class="btn-close" (click)="closeEdit()"></button>
+                </div>
+
+                <div class="modal-body">
+                  <label class="form-label">Commentaire</label>
+                  <textarea class="form-control"
+                            rows="4"
+                            [(ngModel)]="selected.comment"
+                            name="commentEdit"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" (click)="closeEdit()">Annuler</button>
+                  <button type="button" class="btn btn-success" (click)="saveEdit()">Enregistrer</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <app-footer></app-footer>
+  </div>
+
+</div>

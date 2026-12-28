@@ -1,0 +1,105 @@
+/* ─── Contact Admin Page ─────────────────────────────────────── */
+
+/* Page header */
+:host ::ng-deep .page-title-box {
+  margin-bottom: 1.5rem;
+}
+
+/* Message cards / table */
+:host ::ng-deep .card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Table container */
+:host ::ng-deep .table-responsive {
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+
+/* Sender name — emphasize */
+:host ::ng-deep td:first-child {
+  font-weight: 600;
+  color: #405189;
+}
+
+/* Email link */
+:host ::ng-deep td a[href^="mailto:"] {
+  color: #3577f1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+:host ::ng-deep td a[href^="mailto:"]:hover {
+  color: #405189;
+  text-decoration: underline;
+}
+
+/* Subject column */
+:host ::ng-deep td:nth-child(3) {
+  font-weight: 500;
+  color: #1e2025;
+}
+
+/* Message preview — truncate long messages */
+:host ::ng-deep td:nth-child(4) {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+/* Date column */
+:host ::ng-deep td:last-child {
+  white-space: nowrap;
+  font-size: 0.82rem;
+  color: #878a99;
+}
+
+/* Action buttons */
+:host ::ng-deep td .btn+.btn {
+  margin-left: 0.35rem;
+}
+
+:host ::ng-deep td .btn-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+  background: linear-gradient(135deg, #299cdb, #2589c4) !important;
+  border-color: #299cdb !important;
+  color: #fff !important;
+}
+
+:host ::ng-deep td .btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+/* Detail modal — message content */
+:host ::ng-deep .modal-body p {
+  line-height: 1.7;
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+:host ::ng-deep .modal-body .fw-bold {
+  color: #405189;
+}
+
+/* Empty state */
+:host ::ng-deep tbody tr td[colspan] {
+  text-align: center;
+  padding: 3rem 1rem !important;
+  color: #878a99;
+  font-style: italic;
+}

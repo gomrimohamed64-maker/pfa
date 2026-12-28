@@ -1,0 +1,72 @@
+/* ===== Ajouter Annonce Page ===== */
+
+/* Form Container */
+:host .contactForm {
+    border-radius: 20px;
+    background: #fff !important;
+    border: 2px solid #edf2f7;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    padding: 2.5rem !important;
+}
+
+:host .contactForm h2 {
+    font-weight: 800;
+    color: #1a1a2e;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+}
+
+:host .contactForm h5 {
+    font-weight: 400;
+    color: #6c757d;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Form Groups */
+:host .form-group {
+    margin-bottom: 1.25rem;
+}
+
+:host .form-label {
+    font-weight: 600;
+    color: #2d3748;
+    text-transform: capitalize;
+    font-size: 0.95rem;
+}
+
+:host .form-control {
+    padding: 14px 18px;
+    font-size: 1rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+}
+
+:host .form-control:focus {
+    background: #fff;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+}
+
+/* File Input */
+:host input[type="file"] {
+    padding: 12px 16px;
+}
+
+/* Submit Button */
+:host .btn-primary {
+    padding: 14px 30px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+/* Info Cards */
+:host .card.br-dashed {
+    transition: all 0.3s ease;
+}
+
+:host .card.br-dashed:hover {
+    transform: translateY(-4px);
+    border-color: #0d6efd !important;
+}

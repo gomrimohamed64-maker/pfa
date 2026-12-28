@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="fr" data-bs-theme="light">
+
+
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>LostFind Tunisie - Objets Perdus et Trouvés</title>
+
+</head>
+
+<body class="bg-light">
+
+	<div id="main-wrapper">
+
+		
+		<app-header></app-header>
+		<div class="clearfix"></div>
+	
+		<div class="hero-header hero-header-style" style="background:url(assets/img/bg2.png) no-repeat;">
+			<div class="container">
+				<div class="row align-items-center">
+
+					<div class="col-xl-7 col-lg-8 col-md-12 col-sm-12">
+						<div class="elPrix">
+							<span class="label bg-warning text-dark rounded-pill px-3 py-1 fw-semibold me-1"><i
+									class="bi bi-search me-1"></i>Lost & Found</span>
+							<span class="text-muted">La plateforme #1 en Tunisie</span>
+						</div>
+						<h1 class="banner-title mt-3">Retrouvez vos <span class="text-primary">Objets Perdus</span>
+							facilement en Tunisie</h1>
+						<p class="banner-subtitle text-muted">Publiez ou recherchez des objets perdus et trouvés. Notre
+							communauté solidaire vous aide à retrouver ce qui compte pour vous.</p>
+
+						<!-- Search Bar -->
+						<div class="smartSearch py-lg-3 py-2 px-lg-4 px-3 rounded-4 bg-white shadow mt-4">
+							<div class="row gx-2 align-items-center">
+								<div class="col-lg-5 col-md-4 col-sm-12">
+									<div class="formField icons position-relative">
+										<input type="text" class="form-control lights border-0"
+											placeholder="Nom de l'objet..." [(ngModel)]="searchTerm"
+											(keyup.enter)="search()">
+										<i class="icon bi bi-search"></i>
+									</div>
+								</div>
+								<div class="col-lg-4 col-md-4 col-sm-12">
+									<div class="formField icons right position-relative">
+										<input type="text" class="form-control lights border-0"
+											placeholder="Lieu, Ville..." [(ngModel)]="searchLieu"
+											(keyup.enter)="search()">
+										<i class="icon bi bi-geo-alt"></i>
+									</div>
+								</div>
+								<div class="col-lg-3 col-md-4 col-sm-12">
+									<button (click)="search()"
+										class="btn btn-primary full-width py-3 rounded-3 fw-bold w-100">Rechercher</button>
+								</div>
+							</div>
+						</div>
+
+						<div class="btmFlexCaps d-flex align-items-center gap-3 mt-4 flex-wrap">
+							<span class="text-muted fw-medium">Populaires:</span>
+							<a (click)="searchByTag('Téléphone')"
+								class="badge bg-light text-dark border rounded-pill px-3 py-2"
+								style="cursor:pointer;text-decoration:none;">Téléphone</a>
+							<a (click)="searchByTag('Portefeuille')"
+								class="badge bg-light text-dark border rounded-pill px-3 py-2"
+								style="cursor:pointer;text-decoration:none;">Portefeuille</a>
+							<a (click)="searchByTag('Clés')"
+								class="badge bg-light text-dark border rounded-pill px-3 py-2"
+								style="cursor:pointer;text-decoration:none;">Clés</a>
+							<a (click)="searchByTag('Sac')"
+								class="badge bg-light text-dark border rounded-pill px-3 py-2"
+								style="cursor:pointer;text-decoration:none;">Sac</a>
+						</div>
+
+					</div>
+
+					<div class="col-xl-5 col-lg-4 col-md-12 col-sm-12">
+						<div class="position-relative">
+							<img src="assets/img/circle-img.png" class="img-fluid" alt="">
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+		
+		<section>
+			<div class="container">
+
+				<div class="row justify-content-center mb-5">
+					<div class="col-xl-7 col-lg-9 col-md-11 col-sm-12">
+						<div class="moder-heading text-center">
+							<span class="subtitle-heading text-primary">STATISTIQUES</span>
+							<h2 class="main-heading">Notre impact en chiffres</h2>
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+
+					<div class="col-xl-3 col-lg-3 col-md-6 col-6">
+						<div class="urfacts-wrap text-center">
+							<div class="urfacts-flx mb-2">
+								<div class="urfacts-icon"><i class="bi bi-megaphone text-primary fs-1"></i></div>
+							</div>
+							<div class="urfacts-caps">
+								<h3 class="text-primary">{{ totalAnnonces }}</h3>
+								<p class="text-muted mb-0">Annonces Publiées</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-lg-3 col-md-6 col-6">
+						<div class="urfacts-wrap text-center">
+							<div class="urfacts-flx mb-2">
+								<div class="urfacts-icon"><i class="bi bi-check-circle text-success fs-1"></i></div>
+							</div>
+							<div class="urfacts-caps">
+								<h3 class="text-success">{{ totalAnnonces > 0 ? (totalAnnonces * 0.6 | number:'1.0-0') :
+									'0' }}</h3>
+								<p class="text-muted mb-0">Objets Retrouvés</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-lg-3 col-md-6 col-6">
+						<div class="urfacts-wrap text-center">
+							<div class="urfacts-flx mb-2">
+								<div class="urfacts-icon"><i class="bi bi-people text-warning fs-1"></i></div>
+							</div>
+							<div class="urfacts-caps">
+								<h3 class="text-warning">{{ totalAnnonces > 0 ? (totalAnnonces * 2.5 | number:'1.0-0') :
+									'0' }}</h3>
+								<p class="text-muted mb-0">Utilisateurs Actifs</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-lg-3 col-md-6 col-6">
+						<div class="urfacts-wrap text-center">
+							<div class="urfacts-flx mb-2">
+								<div class="urfacts-icon"><i class="bi bi-geo-alt text-danger fs-1"></i></div>
+							</div>
+							<div class="urfacts-caps">
+								<h3 class="text-danger">24</h3>
+								<p class="text-muted mb-0">Gouvernorats Couverts</p>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</section>
+		
+		<section *ngIf="latestAnnonces.length > 0">
+			<div class="container">
+
+				<div class="row justify-content-center mb-5">
+					<div class="col-xl-7 col-lg-9 col-md-11 col-sm-12">
+						<div class="moder-heading text-center">
+							<span class="subtitle-heading text-primary">RÉCEMMENT PUBLIÉES</span>
+							<h2 class="main-heading">Dernières annonces Lost & Found</h2>
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+
+					<div class="col-xl-4 col-lg-4 col-md-6 col-sm-12" *ngFor="let annonce of latestAnnonces">
+						<div class="companiesGrid border rounded-4 bg-white shadow-sm p-0 overflow-hidden h-100">
+
+							<div class="thumbImage position-relative overflow-hidden">
+								<img [src]="annonce.image" [alt]="annonce.nom" class="w-100"
+									style="height:220px;object-fit:cover;">
+								<div class="postedDate position-absolute top-0 end-0 m-2">
+									<span class="badge bg-primary rounded-pill px-3 py-2"><i
+											class="bi bi-geo-alt-fill me-1"></i>{{ annonce.lieu || 'Non spécifié'
+										}}</span>
+								</div>
+							</div>
+
+							<div class="captionContent p-3">
+								<div class="companyDetails mb-2">
+									<div class="companyTitle">
+										<a [routerLink]="['/detailsannonces', annonce.id]"
+											class="name fw-bold text-dark fs-5 text-decoration-none">{{ annonce.nom
+											}}</a>
+									</div>
+									<div class="additionalDetails mt-1">
+										<span class="text-muted small"><i class="bi bi-calendar3 me-1"></i>{{
+											annonce.date }}</span>
+									</div>
+								</div>
+
+								<p class="adDesc text-muted small">{{ annonce.description ? (annonce.description.length
+									> 100 ? annonce.description.substring(0, 100) + '...' : annonce.description) : 'Pas
+									de description' }}</p>
+
+								<div class="ctaLink mt-3">
+									<a [routerLink]="['/detailsannonces', annonce.id]"
+										class="btn btn-sm btn-outline-primary rounded-pill px-3">
+										Voir détails <i class="bi bi-arrow-right ms-1"></i>
+									</a>
+								</div>
+							</div>
+
+						</div>
+					</div>
+
+				</div>
+
+				<div class="text-center mt-5">
+					<a routerLink="/annonces" class="btn btn-outline-primary btn-lg rounded-pill px-5">
+						<i class="bi bi-grid me-2"></i>Voir toutes les annonces
+					</a>
+				</div>
+
+			</div>
+		</section>
+	
+		<section class="bg-white">
+			<div class="container">
+
+				<div class="row justify-content-center mb-5">
+					<div class="col-xl-7 col-lg-9 col-md-11 col-sm-12">
+						<div class="moder-heading text-center">
+							<span class="subtitle-heading text-primary">COMMENT ÇA MARCHE</span>
+							<h2 class="main-heading">3 étapes simples pour retrouver vos objets</h2>
+						</div>
+					</div>
+				</div>
+
+				<div class="row align-items-center justify-content-between g-4">
+
+					<div class="col-xl-5 col-lg-6 col-md-12 col-sm-12">
+						<div class="position-relative">
+							<img src="assets/img/circle-bg.png" class="img-fluid" alt="">
+						</div>
+					</div>
+
+					<div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+
+						<div class="d-flex align-items-start mb-4">
+							<div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+								style="width:55px;height:55px;">
+								<i class="bi bi-pencil-square fs-4"></i>
+							</div>
+							<div>
+								<h5 class="fw-bold">1. Publiez votre annonce</h5>
+								<p class="text-muted">Décrivez l'objet perdu ou trouvé avec des détails : nom, lieu,
+									date, description et photo pour maximiser vos chances.</p>
+							</div>
+						</div>
+
+						<div class="d-flex align-items-start mb-4">
+							<div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+								style="width:55px;height:55px;">
+								<i class="bi bi-search fs-4"></i>
+							</div>
+							<div>
+								<h5 class="fw-bold">2. Recherchez et filtrez</h5>
+								<p class="text-muted">Parcourez toutes les annonces et utilisez le filtre par nom, lieu
+									ou description pour trouver rapidement votre objet.</p>
+							</div>
+						</div>
+
+						<div class="d-flex align-items-start mb-4">
+							<div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+								style="width:55px;height:55px;">
+								<i class="bi bi-hand-thumbs-up fs-4"></i>
+							</div>
+							<div>
+								<h5 class="fw-bold">3. Contactez et récupérez</h5>
+								<p class="text-muted">Contactez le propriétaire directement via ses coordonnées (email,
+									téléphone) et récupérez votre objet en toute simplicité.</p>
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+		</section>
+		
+		<section>
+			<div class="container">
+
+				<div class="row justify-content-center mb-5">
+					<div class="col-xl-7 col-lg-9 col-md-11 col-sm-12">
+						<div class="moder-heading text-center">
+							<span class="subtitle-heading text-primary">HISTOIRES DE SUCCÈS</span>
+							<h2 class="main-heading">Des objets retrouvés grâce à notre communauté</h2>
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+
+					<div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+						<div class="jobgrid bg-white border rounded-4 p-4 h-100">
+							<div class="d-flex align-items-center mb-3">
+								<img src="assets/img/team-1.jpg" class="rounded-circle me-3" width="50" height="50"
+									alt="" style="object-fit:cover;">
+								<div>
+									<h6 class="fw-bold mb-0">Ahmed B.</h6>
+									<span class="text-muted small">Tunis</span>
+								</div>
+							</div>
+							<span class="jobBadge badge bg-success bg-opacity-10 text-success mb-2">Objet retrouvé
+								✓</span>
+							<p class="text-muted small">"J'ai perdu mon portefeuille au métro de Tunis. Grâce à
+								LostFind, quelqu'un l'a retrouvé et m'a contacté le jour même !"</p>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+						<div class="jobgrid bg-white border rounded-4 p-4 h-100">
+							<div class="d-flex align-items-center mb-3">
+								<img src="assets/img/team-2.jpg" class="rounded-circle me-3" width="50" height="50"
+									alt="" style="object-fit:cover;">
+								<div>
+									<h6 class="fw-bold mb-0">Fatma M.</h6>
+									<span class="text-muted small">Sousse</span>
+								</div>
+							</div>
+							<span class="jobBadge badge bg-success bg-opacity-10 text-success mb-2">Objet retrouvé
+								✓</span>
+							<p class="text-muted small">"Mon fils a perdu son sac à dos à l'école. Une enseignante l'a
+								trouvé et a posté ici. Un vrai service !"</p>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+						<div class="jobgrid bg-white border rounded-4 p-4 h-100">
+							<div class="d-flex align-items-center mb-3">
+								<img src="assets/img/team-3.jpg" class="rounded-circle me-3" width="50" height="50"
+									alt="" style="object-fit:cover;">
+								<div>
+									<h6 class="fw-bold mb-0">Mohamed K.</h6>
+									<span class="text-muted small">Sfax</span>
+								</div>
+							</div>
+							<span class="jobBadge badge bg-success bg-opacity-10 text-success mb-2">Objet retrouvé
+								✓</span>
+							<p class="text-muted small">"J'ai retrouvé des clés dans un café et les ai publiées ici. Le
+								propriétaire m'a contacté en 2 heures. Merci LostFind !"</p>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</section>
+	
+		<section class="pt-0">
+			<div class="container">
+
+				<div class="row justify-content-center mb-5">
+					<div class="col-xl-7 col-lg-9 col-md-11 col-sm-12">
+						<div class="moder-heading text-center">
+							<span class="subtitle-heading text-primary">COMMUNAUTÉ</span>
+							<h2 class="main-heading">Membres actifs de notre communauté</h2>
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+
+					<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+						<div class="candidatesHvr border rounded-4 bg-white overflow-hidden text-center">
+							<div class="candidatesHvr-image">
+								<img src="assets/img/team-5.jpg" class="img-fluid" alt=""
+									style="height:200px;width:100%;object-fit:cover;">
+							</div>
+							<div class="p-3">
+								<h6 class="fw-bold mb-0">Youssef T.</h6>
+								<span class="text-muted small">5 objets retrouvés</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+						<div class="candidatesHvr border rounded-4 bg-white overflow-hidden text-center">
+							<div class="candidatesHvr-image">
+								<img src="assets/img/team-7.jpg" class="img-fluid" alt=""
+									style="height:200px;width:100%;object-fit:cover;">
+							</div>
+							<div class="p-3">
+								<h6 class="fw-bold mb-0">Amira S.</h6>
+								<span class="text-muted small">3 objets retrouvés</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+						<div class="candidatesHvr border rounded-4 bg-white overflow-hidden text-center">
+							<div class="candidatesHvr-image">
+								<img src="assets/img/team-8.jpg" class="img-fluid" alt=""
+									style="height:200px;width:100%;object-fit:cover;">
+							</div>
+							<div class="p-3">
+								<h6 class="fw-bold mb-0">Karim B.</h6>
+								<span class="text-muted small">7 objets retrouvés</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-3 col-lg-3 col-md-4 col-sm-6 col-6">
+						<div class="candidatesHvr border rounded-4 bg-white overflow-hidden text-center">
+							<div class="candidatesHvr-image">
+								<img src="assets/img/team-10.jpg" class="img-fluid" alt=""
+									style="height:200px;width:100%;object-fit:cover;">
+							</div>
+							<div class="p-3">
+								<h6 class="fw-bold mb-0">Salma H.</h6>
+								<span class="text-muted small">4 objets retrouvés</span>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</section>
+
+		<section>
+			<div class="container">
+
+				<div class="row justify-content-center mb-5">
+					<div class="col-xl-7 col-lg-9 col-md-11 col-sm-12">
+						<div class="moder-heading text-center">
+							<span class="subtitle-heading text-primary">CONSEILS & ASTUCES</span>
+							<h2 class="main-heading">Comment protéger vos objets personnels</h2>
+						</div>
+					</div>
+				</div>
+
+				<div class="row g-4">
+
+					<div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+						<div class="blogGrid border rounded-4 bg-white overflow-hidden h-100">
+							<div class="thumbImage position-relative overflow-hidden">
+								<a href="javascript:void(0);"><img src="assets/img/blog-1.jpg" class="img-fluid"
+										alt=""></a>
+								<div class="postedDate"><span>10 Jan 2026</span></div>
+							</div>
+							<div class="captionContent p-3">
+								<div class="catLinks mb-2">
+									<span class="catLink badge bg-primary bg-opacity-10 text-primary">Prévention</span>
+								</div>
+								<div class="titleBlock">
+									<h5 class="title"><a href="javascript:void(0);"
+											class="text-decoration-none text-dark">5 astuces pour ne plus perdre vos
+											objets</a></h5>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+						<div class="blogGrid border rounded-4 bg-white overflow-hidden h-100">
+							<div class="thumbImage position-relative overflow-hidden">
+								<a href="javascript:void(0);"><img src="assets/img/blog-2.jpg" class="img-fluid"
+										alt=""></a>
+								<div class="postedDate"><span>08 Jan 2026</span></div>
+							</div>
+							<div class="captionContent p-3">
+								<div class="catLinks mb-2">
+									<span class="catLink badge bg-success bg-opacity-10 text-success">Guide</span>
+								</div>
+								<div class="titleBlock">
+									<h5 class="title"><a href="javascript:void(0);"
+											class="text-decoration-none text-dark">Que faire quand vous trouvez un objet
+											perdu ?</a></h5>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+						<div class="blogGrid border rounded-4 bg-white overflow-hidden h-100">
+							<div class="thumbImage position-relative overflow-hidden">
+								<a href="javascript:void(0);"><img src="assets/img/blog-3.jpg" class="img-fluid"
+										alt=""></a>
+								<div class="postedDate"><span>05 Jan 2026</span></div>
+							</div>
+							<div class="captionContent p-3">
+								<div class="catLinks mb-2">
+									<span class="catLink badge bg-warning bg-opacity-10 text-warning">Sécurité</span>
+								</div>
+								<div class="titleBlock">
+									<h5 class="title"><a href="javascript:void(0);"
+											class="text-decoration-none text-dark">Comment sécuriser vos documents
+											importants</a></h5>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</section>
+		
+		<section class="calltoAction position-relative overflow-hidden bg-primary">
+			<div class="container">
+				<div class="row align-items-center justify-content-center">
+					<div class="col-xl-7 col-lg-8 col-md-12 text-center">
+						<div class="d-block ftr-top-wrap py-lg-3 z-3 position-relative">
+							<h2 class="text-white fw-bold mb-3">Vous avez perdu ou trouvé un objet ?</h2>
+							<p class="text-white-50 mb-4">Publiez votre annonce gratuitement et aidez quelqu'un à
+								retrouver ce qui lui appartient.</p>
+							<div class="d-flex gap-3 justify-content-center flex-wrap">
+								<a routerLink="/ajouterannonces"
+									class="btn btn-light btn-lg rounded-pill px-4 fw-bold"><i
+										class="bi bi-plus-circle me-2"></i>Publier une annonce</a>
+								<a routerLink="/annonces"
+									class="btn btn-outline-light btn-lg rounded-pill px-4 fw-bold"><i
+										class="bi bi-search me-2"></i>Rechercher</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="position-absolute start-0 top-0">
+				<div class="bg-dot info circle w-35 h-35 mt-n2 ms-n2"></div>
+			</div>
+			<div class="position-absolute start-0 bottom-0">
+				<div class="bg-transparents circle w-30 h-30 mb-n2 ms-n2"></div>
+			</div>
+			<div class="position-absolute end-0 top-0">
+				<div class="bg-warning circle w-25 h-25 mt-n2 me-n2"></div>
+			</div>
+			<div class="position-absolute end-0 bottom-0">
+				<div class="bg-dot  circle acent w-30 h-30 mb-n2 me-n2"></div>
+			</div>
+		</section>
+	
+		<app-footer></app-footer>
+		
+		<div class="modal fade" id="login" tabindex="-1" role="dialog" aria-labelledby="loginmodal" aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered login-pop-form" role="document">
+				<div class="modal-content custom-modal" id="loginmodal">
+					<div class="modal-header">
+						<a href="#" class="close" data-bs-dismiss="modal" aria-label="Close"><i
+								class="bi bi-x-lg"></i></a>
+					</div>
+					<div class="modal-body">
+
+						<ul class="nav nav-tabs" id="loginTab" role="tablist">
+							<li class="nav-item" role="presentation">
+								<button class="nav-link active" id="logint" data-bs-toggle="tab"
+									data-bs-target="#logint-pane" type="button" role="tab" aria-controls="logint-pane"
+									aria-selected="true">Connexion</button>
+							</li>
+							<li class="nav-item" role="presentation">
+								<button class="nav-link" id="signupt" data-bs-toggle="tab"
+									data-bs-target="#signupt-pane" type="button" role="tab" aria-controls="signupt-pane"
+									aria-selected="false">Inscription</button>
+							</li>
+						</ul>
+						<div class="tab-content" id="loginTabContent">
+
+							<div class="tab-pane fade show active" id="logint-pane" role="tabpanel"
+								aria-labelledby="logint" tabindex="0">
+								<div class="loginForm">
+
+									<div class="form-group">
+										<label>Email</label>
+										<input type="text" class="form-control" placeholder="Entrer votre email">
+									</div>
+
+									<div class="form-group">
+										<label>Mot de passe</label>
+										<input type="password" class="form-control"
+											placeholder="Entrer le mot de passe">
+									</div>
+
+									<div class="forgetWrap">
+										<div class="modal-flex-first">
+											<div class="form-check form-check-inline">
+												<input class="form-check-input" type="checkbox" id="savepassword"
+													value="option1">
+												<label class="form-check-label" for="savepassword">Se souvenir</label>
+											</div>
+										</div>
+										<div class="modal-flex-last">
+											<a href="JavaScript:Void(0);" class="text-primary fw-medium">Mot de passe
+												oublié?</a>
+										</div>
+									</div>
+
+									<div class="form-group">
+										<button type="submit" class="btn btn-primary submitButton">Connexion</button>
+									</div>
+
+									<div class="prixer">
+										<div class="devider-wraps position-relative">
+											<div class="devider-text text-muted-2 text-md">Ou connexion avec</div>
+										</div>
+									</div>
+
+									<div class="socialAuth">
+										<ul>
+											<li><a href="#" class="loginBtn facebook"><img src="assets/img/emp-8.png"
+														class="img-fluid" alt="Google">Continuer avec Google</a></li>
+											<li><a href="#" class="loginBtn google"><img src="assets/img/linkedin.png"
+														class="img-fluid" alt="LinkedIn">Continuer avec LinkedIn</a>
+											</li>
+										</ul>
+									</div>
+
+								</div>
+							</div>
+
+							<div class="tab-pane fade" id="signupt-pane" role="tabpanel" aria-labelledby="signupt"
+								tabindex="0">
+								<div class="loginForm">
+
+									<div class="optionFlex full">
+
+										<div class="flex-fill">
+											<div class="form-checks">
+												<input type="radio" class="btn-check" name="signas" id="candidate"
+													checked>
+												<label class="btn btn-light-primary" for="candidate"><i
+														class="bi bi-person"></i>Utilisateur</label>
+											</div>
+										</div>
+
+										<div class="flex-fill">
+											<div class="form-checks">
+												<input type="radio" class="btn-check" name="signas" id="employer">
+												<label class="btn btn-light-primary" for="employer"><i
+														class="bi bi-building"></i>Organisation</label>
+											</div>
+										</div>
+
+									</div>
+
+									<div class="nameWrap">
+										<div class="row gx-4">
+
+											<div class="col-6">
+												<div class="form-group">
+													<label>Nom</label>
+													<input type="text" class="form-control" placeholder="Votre nom">
+												</div>
+											</div>
+
+											<div class="col-6">
+												<div class="form-group">
+													<label>Prénom</label>
+													<input type="text" class="form-control" placeholder="Votre prénom">
+												</div>
+											</div>
+
+										</div>
+									</div>
+
+									<div class="form-group">
+										<label>Email</label>
+										<input type="text" class="form-control" placeholder="Entrer votre email">
+									</div>
+
+									<div class="form-group">
+										<label>Mot de passe</label>
+										<input type="password" class="form-control"
+											placeholder="Entrer le mot de passe">
+									</div>
+
+									<div class="form-group mb-0">
+										<button type="submit" class="btn btn-primary submitButton">Créer un
+											compte</button>
+									</div>
+
+								</div>
+							</div>
+
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	
+		<div class="modal fade" id="search" tabindex="-1" role="dialog" aria-labelledby="searchmodal"
+			aria-hidden="true">
+			<div class="modal-dialog modal-dialog-centered login-pop-form" role="document">
+				<div class="modal-content custom-modal" id="searchmodal">
+					<div class="modal-header">
+						<a href="#" class="close" data-bs-dismiss="modal" aria-label="Close"><i
+								class="bi bi-x-lg"></i></a>
+					</div>
+					<div class="modal-body p-4">
+
+						<div class="searchForm">
+
+							<div class="formField icons mb-4 position-relative">
+								<input type="text" class="form-control lights" placeholder="Nom de l'objet perdu..."
+									[(ngModel)]="searchTerm">
+								<i class="icon bi bi-search"></i>
+							</div>
+
+							<div class="formField icons right mb-4 position-relative">
+								<input type="text" class="form-control lights" placeholder="Ville ou gouvernorat"
+									[(ngModel)]="searchLieu">
+								<i class="icon bi bi-geo-alt"></i>
+							</div>
+
+							<div class="formField icons right">
+								<button type="button" class="btn btn-dark w-100 py-3" (click)="search()"
+									data-bs-dismiss="modal">Rechercher</button>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<a id="back2Top" class="top-scroll" title="Back to top" href="#"><i class="fa-solid fa-caret-up"></i></a>
+
+
+	</div>
+
+
+</body>
+
+
+
+</html>

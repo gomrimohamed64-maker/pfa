@@ -1,0 +1,129 @@
+/* ─── Login Page — Premium Glassmorphism ────────────────────── */
+
+/* Full-page gradient background */
+:host ::ng-deep .auth-page-wrapper {
+    background: linear-gradient(135deg, #1a1c3a 0%, #2d1b69 35%, #405189 65%, #3577f1 100%) !important;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated floating orbs */
+:host ::ng-deep .auth-page-wrapper::before,
+:host ::ng-deep .auth-page-wrapper::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: floatOrb 8s ease-in-out infinite;
+}
+
+:host ::ng-deep .auth-page-wrapper::before {
+    width: 400px;
+    height: 400px;
+    background: rgba(53, 119, 241, 0.35);
+    top: -100px;
+    right: -100px;
+}
+
+:host ::ng-deep .auth-page-wrapper::after {
+    width: 300px;
+    height: 300px;
+    background: rgba(10, 179, 156, 0.3);
+    bottom: -80px;
+    left: -80px;
+    animation-delay: 4s;
+}
+
+@keyframes floatOrb {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(30px, -30px) scale(1.1);
+    }
+}
+
+/* Card glassmorphism */
+:host ::ng-deep .auth-page-wrapper .card {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25) !important;
+    overflow: hidden;
+    animation: cardAppear 0.6s cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+:host ::ng-deep .auth-page-wrapper .card:hover {
+    transform: none !important;
+}
+
+/* Login heading */
+:host ::ng-deep .auth-page-wrapper h5 {
+    font-family: 'Poppins', sans-serif !important;
+    color: #405189 !important;
+    font-weight: 700 !important;
+}
+
+:host ::ng-deep .auth-page-wrapper .text-muted {
+    color: #6c757d !important;
+}
+
+/* Login button gradient */
+:host ::ng-deep .auth-page-wrapper .btn-success {
+    background: linear-gradient(135deg, #405189, #3577f1) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.65rem 1.5rem !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 15px rgba(64, 81, 137, 0.35) !important;
+    transition: all 300ms cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+:host ::ng-deep .auth-page-wrapper .btn-success:hover {
+    box-shadow: 0 6px 22px rgba(64, 81, 137, 0.45) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Input fields inside login */
+:host ::ng-deep .auth-page-wrapper .form-control {
+    border-radius: 10px !important;
+    padding: 0.65rem 1rem !important;
+    border: 1.5px solid #e2e5ed !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+}
+
+:host ::ng-deep .auth-page-wrapper .form-control:focus {
+    border-color: #3577f1 !important;
+    box-shadow: 0 0 0 4px rgba(53, 119, 241, .1) !important;
+    background: #fff !important;
+}
+
+/* Footer text on login page */
+:host ::ng-deep .auth-page-wrapper .footer {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+:host ::ng-deep .auth-page-wrapper .footer a {
+    color: rgba(255, 255, 255, 0.7) !important;
+}

@@ -1,0 +1,193 @@
+<div id="layout-wrapper">
+
+  <app-header></app-header>
+  <app-menu></app-menu>
+
+  <div class="vertical-overlay"></div>
+
+  <div class="main-content">
+
+    <div class="page-content">
+      <div class="container-fluid px-0">
+
+        <div class="row">
+          <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+              <h4 class="mb-sm-0">Contacts</h4>
+
+              <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                  <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                  <li class="breadcrumb-item active">Contacts</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-wrap w-100">
+          <div class="card card-soft w-100">
+
+            <div class="card-header d-flex flex-wrap gap-2 align-items-center justify-content-between">
+
+              <div class="d-flex align-items-center gap-3">
+                <h5 class="mb-0">Contacts</h5>
+
+                
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+
+                <div class="input-group searchbar">
+                  <span class="input-group-text">🔎</span>
+                  <input class="form-control" [(ngModel)]="searchText" (input)="search()"
+                         placeholder="Rechercher (nom / email / sujet / message)">
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <div class="text-end">
+                    <div class="fw-semibold">{{ admin?.nom }} {{ admin?.prenom }}</div>
+                    <div class="small text-muted">{{ admin?.email }}</div>
+                  </div>
+
+                 
+                </div>
+
+              </div>
+            </div>
+
+            <div class="card-body">
+              <table class="table table-bordered table-striped align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Téléphone</th>
+                    <th>Sujet</th>
+                    <th>Message</th>
+                    <th style="width: 160px;">Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let m of filtered">
+                    <td>{{ m.id }}</td>
+                    <td>{{ m.nom }}</td>
+                    <td>{{ m.email }}</td>
+                    <td>{{ m.telephone }}</td>
+                    <td>{{ m.sujet }}</td>
+                    <td>{{ m.msg }}</td>
+                    <td>
+                      
+                      <button type="button" class="btn btn-sm btn-danger" (click)="delete(m.id)">Supprimer</button>
+                    </td>
+                  </tr>
+
+                  <tr *ngIf="filtered.length === 0">
+                    <td colspan="7" class="text-center text-muted">Aucun résultat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="modal fade show" tabindex="-1"
+               style="display:block; background: rgba(0,0,0,.5);" *ngIf="showEdit">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+
+                <div class="modal-header">
+                  <h5 class="modal-title">Modifier Contact</h5>
+                  <button type="button" class="btn-close" (click)="closeEdit()"></button>
+                </div>
+
+                <div class="modal-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Nom</label>
+                      <input class="form-control" [(ngModel)]="selected.nom" name="nomEdit">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Email</label>
+                      <input class="form-control" [(ngModel)]="selected.email" name="emailEdit">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Téléphone</label>
+                      <input class="form-control" [(ngModel)]="selected.telephone" name="telEdit">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Sujet</label>
+                      <input class="form-control" [(ngModel)]="selected.sujet" name="sujetEdit">
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label">Message</label>
+                      <textarea class="form-control" rows="4" [(ngModel)]="selected.msg" name="msgEdit"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" (click)="closeEdit()">Annuler</button>
+                  <button type="button" class="btn btn-success" (click)="saveEdit()">Enregistrer</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+         
+          <div class="modal fade show" tabindex="-1"
+               style="display:block; background: rgba(0,0,0,.5);" *ngIf="showAdminEdit">
+            <div class="modal-dialog">
+              <div class="modal-content">
+
+                <div class="modal-header">
+                  <h5 class="modal-title">Modifier Profil Admin</h5>
+                  <button type="button" class="btn-close" (click)="closeAdminEdit()"></button>
+                </div>
+
+                <div class="modal-body">
+                  <div class="mb-3">
+                    <label class="form-label">Nom</label>
+                    <input class="form-control" [(ngModel)]="adminEdit.nom" name="adminNom">
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Prénom</label>
+                    <input class="form-control" [(ngModel)]="adminEdit.prenom" name="adminPrenom">
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input class="form-control" [(ngModel)]="adminEdit.email" name="adminEmail">
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Mot de passe (optionnel)</label>
+                    <input type="password" class="form-control" [(ngModel)]="adminEdit.mdp" name="adminMdp">
+                  </div>
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" (click)="closeAdminEdit()">Annuler</button>
+                  <button type="button" class="btn btn-success" (click)="saveAdminEdit()">Enregistrer</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <app-footer></app-footer>
+  </div>
+
+</div>

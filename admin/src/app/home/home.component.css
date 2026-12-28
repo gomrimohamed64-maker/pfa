@@ -1,0 +1,161 @@
+/* ─── Dashboard — Enhanced Stat Cards & Charts ─────────────── */
+
+/* Stat cards — colored left accent borders */
+:host ::ng-deep .card {
+  border-left: 0 !important;
+  /* Reset old style */
+  position: relative;
+  overflow: hidden;
+}
+
+:host ::ng-deep .card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+:host ::ng-deep .card:hover::before {
+  opacity: 1;
+}
+
+/* Stat counter number */
+:host ::ng-deep .fs-2.fw-bold,
+:host ::ng-deep .fs-2 {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+  color: var(--text-main) !important;
+}
+
+/* Stat label */
+:host ::ng-deep .text-muted.text-uppercase.small.fw-semibold {
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em;
+  color: var(--text-muted) !important;
+}
+
+/* Icon circles — hover pulse */
+:host ::ng-deep .rounded-circle[style*="width:52px"] {
+  transition: all 0.3s ease;
+  background: rgba(67, 97, 238, 0.1) !important;
+}
+
+:host ::ng-deep .rounded-circle i {
+  color: var(--brand-primary) !important;
+  font-size: 1.5rem !important;
+}
+
+:host ::ng-deep .card:hover .rounded-circle[style*="width:52px"] {
+  transform: scale(1.1) rotate(10deg);
+  background: var(--brand-primary) !important;
+}
+
+:host ::ng-deep .card:hover .rounded-circle i {
+  color: white !important;
+}
+
+/* Chart section heading */
+:host ::ng-deep h4.mb-4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 1.5rem !important;
+}
+
+/* Chart wrappers */
+.card-body {
+  padding: 1.5rem;
+}
+
+:host ::ng-deep .col-xl-3:nth-child(2) .card {
+  border-left: 4px solid #0ab39c !important;
+}
+
+:host ::ng-deep .col-xl-3:nth-child(3) .card {
+  border-left: 4px solid #f7b84b !important;
+}
+
+:host ::ng-deep .col-xl-3:nth-child(4) .card {
+  border-left: 4px solid #f06548 !important;
+}
+
+/* Stat counter number */
+:host ::ng-deep .fs-2.fw-bold,
+:host ::ng-deep .fs-2 {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #1e2025, #405189);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Stat label */
+:host ::ng-deep .text-muted.text-uppercase.small.fw-semibold {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em;
+}
+
+/* Icon circles — hover pulse */
+:host ::ng-deep .rounded-circle[style*="width:52px"] {
+  transition: transform 300ms cubic-bezier(.22, 1, .36, 1), box-shadow 300ms cubic-bezier(.22, 1, .36, 1);
+}
+
+:host ::ng-deep .card:hover .rounded-circle[style*="width:52px"] {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
+}
+
+/* Chart section heading */
+:host ::ng-deep h4.mb-4 {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+:host ::ng-deep h4.mb-4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #405189, #3577f1);
+}
+
+/* Chart containers */
+.chart-container,
+.chart-wrap {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(30, 32, 37, .08);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive charts */
+canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+
+@media (min-width: 768px) {
+  .half-chart {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    margin-right: 2%;
+  }
+}
+
+@media (max-width: 767px) {
+  .half-chart {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+}

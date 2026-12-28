@@ -1,0 +1,97 @@
+<div id="layout-wrapper">
+
+    <app-header></app-header>
+    <app-menu></app-menu>
+
+    <div class="vertical-overlay"></div>
+
+
+    <div class="main-content">
+
+        <div class="page-content">
+            <div class="container-fluid">
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0">Modifier mon profil</h4>
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a routerLink="/home">Dashboard</a></li>
+                                    <li class="breadcrumb-item active">Modifier profil</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8 col-xl-6 mx-auto">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title mb-0">Modifier mon profil</h4>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="row gy-4">
+
+                                    <div class="col-12 text-center">
+                                        <div class="mb-3">
+                                            <img [src]="imagePreview || 'assets/images/users/avatar-1.jpg'"
+                                                alt="Photo de profil" class="rounded-circle"
+                                                style="width:100px;height:100px;object-fit:cover;border:3px solid #e9ecef;">
+                                        </div>
+                                        <label for="imageInput" class="btn btn-sm btn-outline-primary">
+                                            <i class="ri-camera-line me-1"></i> Changer la photo
+                                        </label>
+                                        <input type="file" id="imageInput" class="d-none" accept="image/*"
+                                            (change)="onFileSelected($event)">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="nomInput" class="form-label">Nom</label>
+                                        <input type="text" class="form-control" id="nomInput"
+                                            placeholder="Entrez le nom" [(ngModel)]="adminEdit.nom">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="prenomInput" class="form-label">Prénom</label>
+                                        <input type="text" class="form-control" id="prenomInput"
+                                            placeholder="Entrez le prénom" [(ngModel)]="adminEdit.prenom">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="emailInput" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="emailInput"
+                                            placeholder="exemple@email.com" [(ngModel)]="adminEdit.email">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="mdpInput" class="form-label">Mot de passe (optionnel)</label>
+                                        <input type="password" class="form-control" id="mdpInput"
+                                            placeholder="Nouveau mot de passe" [(ngModel)]="adminEdit.mdp">
+                                    </div>
+
+                                    <div class="col-12 pt-2 d-flex gap-2">
+                                        <button type="button" class="btn btn-success flex-grow-1"
+                                            (click)="saveProfile()">
+                                            <i class="ri-save-line me-1"></i> Enregistrer les modifications
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" routerLink="/home">
+                                            <i class="ri-arrow-left-line me-1"></i> Retour
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> 
+        </div>
+
+        <app-footer></app-footer>
+    </div>
+
+</div>

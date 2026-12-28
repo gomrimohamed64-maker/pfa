@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-layout="vertical" data-topbar="light" data-sidebar="dark" data-sidebar-size="lg"
+    data-sidebar-image="none" data-preloader="disable">
+
+
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Datatables | Velzon - Admin & Dashboard Template</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="Themesbrand" name="author" />
+
+</head>
+
+<body>
+
+    <div id="layout-wrapper">
+
+        <app-header></app-header>
+
+        <app-menu></app-menu>
+
+       
+        <div class="vertical-overlay"></div>
+
+       
+        <div class="main-content">
+
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                                <h4 class="mb-sm-0">Datatables</h4>
+
+                                <div class="page-title-right">
+                                    <ol class="breadcrumb m-0">
+                                        <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                                        <li class="breadcrumb-item active">Datatables</li>
+                                    </ol>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="card">
+                                <div class="card-header d-flex align-items-center justify-content-between">
+                                    <h5 class="card-title mb-0">Liste des Adhérents</h5>
+                                    <div class="search-box-custom">
+                                        <input type="text" class="form-control" placeholder="Rechercher..."
+                                            [(ngModel)]="searchText" (ngModelChange)="onSearchChange()">
+                                        <i class="ri-search-line search-icon-custom"></i>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <table id="example"
+                                        class="table table-bordered dt-responsive nowrap table-striped align-middle"
+                                        style="width:100%">
+                                        <thead>
+                                            <tr>
+                                                <th data-ordering="false">ID</th>
+                                                <th data-ordering="false">Nom</th>
+                                                <th data-ordering="false">Prenom</th>
+                                                <th data-ordering="false">Email</th>
+                                                <th data-ordering="false">Téléphone</th>
+                                                <th data-ordering="false">Adresse</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let Adherant of paginatedAdherants">
+                                                <td>{{Adherant.id}}</td>
+                                                <td>{{Adherant.nom}}</td>
+                                                <td>{{Adherant.prenom}}</td>
+                                                <td>{{Adherant.email}}</td>
+                                                <td>{{Adherant.telephone}}</td>
+                                                <td>{{Adherant.adresse}}</td>
+                                                <td>
+                                                    <a href="/modfieradherant/{{Adherant.id}}"
+                                                        class="btn btn-sm btn-success me-1">Modifier</a>
+                                                    <button class="btn btn-sm btn-danger"
+                                                        (click)="DeleteAdherant(Adherant)">Supprimer</button>
+                                                </td>
+                                            </tr>
+                                            <tr *ngIf="paginatedAdherants.length === 0">
+                                                <td colspan="7" class="text-center text-muted py-4">Aucun adhérent
+                                                    trouvé</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <div class="d-flex justify-content-between align-items-center mt-3"
+                                        *ngIf="filteredAdherants.length > 0">
+                                        <div class="text-muted">Affichage de {{(currentPage-1)*pageSize+1}} à
+                                            {{currentPage*pageSize > filteredAdherants.length ? filteredAdherants.length
+                                            : currentPage*pageSize}} sur {{filteredAdherants.length}} entrées</div>
+                                        <nav>
+                                            <ul class="pagination pagination-sm mb-0">
+                                                <li class="page-item" [class.disabled]="currentPage === 1">
+                                                    <a class="page-link"
+                                                        (click)="goToPage(currentPage - 1)">Précédent</a>
+                                                </li>
+                                                <li class="page-item" *ngFor="let p of pages"
+                                                    [class.active]="p === currentPage">
+                                                    <a class="page-link" (click)="goToPage(p)">{{p}}</a>
+                                                </li>
+                                                <li class="page-item" [class.disabled]="currentPage === totalPages">
+                                                    <a class="page-link" (click)="goToPage(currentPage + 1)">Suivant</a>
+                                                </li>
+                                            </ul>
+                                        </nav>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            
+            </div>
+           
+
+            <app-footer></app-footer>
+        </div>
+        
+
+    </div>
+    
+
+
+
+    
+    <button onclick="topFunction()" class="btn btn-danger btn-icon" id="back-to-top">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+    
+    <div id="preloader">
+        <div id="status">
+            <div class="spinner-border text-primary avatar-sm" telephone="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+
+
+</html>

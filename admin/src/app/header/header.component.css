@@ -1,0 +1,95 @@
+/* ─── Header / Topbar ────────────────────────────────────────── */
+
+/* Topbar container */
+:host ::ng-deep #page-topbar {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    height: 90px;
+    z-index: 1002;
+}
+
+/* Search Input */
+:host ::ng-deep .app-search .form-control {
+    background: #f3f4f6;
+    border: none;
+    padding-left: 40px;
+    border-radius: 30px;
+}
+
+/* Notification bell & Icons */
+:host ::ng-deep .header-item {
+    height: 90px;
+    display: flex;
+    align-items: center;
+}
+
+:host ::ng-deep .btn-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: var(--text-body);
+    transition: all 0.2s ease;
+}
+
+:host ::ng-deep .btn-icon:hover {
+    background-color: rgba(67, 97, 238, 0.1);
+    color: var(--brand-primary);
+    transform: translateY(-2px);
+}
+
+/* Badge */
+:host ::ng-deep .topbar-badge {
+    top: 10px;
+    right: 10px;
+    background-color: var(--color-danger) !important;
+    border: 2px solid #fff;
+}
+
+/* User Profile */
+:host ::ng-deep .header-profile-user {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--brand-primary);
+    padding: 2px;
+}
+
+:host ::ng-deep .user-name-text {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+:host ::ng-deep .user-name-sub-text {
+    color: var(--text-muted);
+}
+
+/* Dropdowns */
+:host ::ng-deep .dropdown-menu {
+    border: none;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0.5rem;
+}
+
+:host ::ng-deep .dropdown-item {
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+:host ::ng-deep .dropdown-item:hover {
+    background-color: #eff6ff;
+    /* Light blue tint */
+    color: var(--brand-primary);
+}
+
+:host ::ng-deep .dropdown-head {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    padding: 1rem;
+}

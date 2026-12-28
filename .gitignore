@@ -1,0 +1,28 @@
+# Archives & large binary files
+*.rar
+*.zip
+*.7z
+
+# Dependencies & build outputs
+node_modules/
+.angular/
+dist/
+target/
+build/
+out/
+
+# Environment variables & secrets
+.env
+.env.*
+
+# IDEs & Editors
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

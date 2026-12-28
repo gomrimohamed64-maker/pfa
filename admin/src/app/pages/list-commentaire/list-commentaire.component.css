@@ -1,0 +1,67 @@
+/* ─── List Commentaires Page ──────────────────────────────────── */
+
+/* Page header */
+:host ::ng-deep .page-title-box {
+    margin-bottom: 1.5rem;
+}
+
+/* Action bar */
+:host ::ng-deep .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+/* Table container */
+:host ::ng-deep .table-responsive {
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+}
+
+/* Comment text column — limit width, ellipsis */
+:host ::ng-deep td:nth-child(2) {
+    max-width: 350px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #495057;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Author name — emphasize */
+:host ::ng-deep td:first-child {
+    font-weight: 500;
+    color: #405189;
+}
+
+/* Date column */
+:host ::ng-deep td:nth-child(3) {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    color: #878a99;
+}
+
+/* Action buttons */
+:host ::ng-deep td .btn+.btn {
+    margin-left: 0.35rem;
+}
+
+:host ::ng-deep td .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+}
+
+/* Empty state */
+:host ::ng-deep tbody tr td[colspan] {
+    text-align: center;
+    padding: 3rem 1rem !important;
+    color: #878a99;
+    font-style: italic;
+}

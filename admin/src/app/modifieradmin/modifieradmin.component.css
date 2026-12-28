@@ -1,0 +1,43 @@
+/* ─── Modifier Admin Form ────────────────────────────────────── */
+
+/* Card top accent (green for edit) */
+:host ::ng-deep .card::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(135deg, #0ab39c, #099885);
+}
+
+/* Form field layout */
+:host ::ng-deep .row.gy-4>.col-md-6:first-child .form-control {
+    border-left: 3px solid rgba(10, 179, 156, .2);
+}
+
+:host ::ng-deep .row.gy-4>.col-md-6:last-child .form-control {
+    border-left: 3px solid rgba(9, 152, 133, .2);
+}
+
+/* Focus with success color */
+:host ::ng-deep .form-control:focus {
+    border-color: #0ab39c !important;
+    box-shadow: 0 0 0 3px rgba(10, 179, 156, .12) !important;
+    border-left-color: #0ab39c !important;
+}
+
+/* Select */
+:host ::ng-deep .form-select {
+    cursor: pointer;
+}
+
+:host ::ng-deep .form-select:focus {
+    border-color: #0ab39c !important;
+    box-shadow: 0 0 0 3px rgba(10, 179, 156, .12) !important;
+}
+
+/* Submit button */
+:host ::ng-deep .btn-success.w-100 {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}

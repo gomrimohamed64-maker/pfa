@@ -1,0 +1,143 @@
+<!-- Begin page -->
+<div id="layout-wrapper">
+
+  <app-header></app-header>
+  <app-menu></app-menu>
+
+  <div class="vertical-overlay"></div>
+
+  <!-- ============================================================== -->
+  <!-- Start right Content here -->
+  <!-- ============================================================== -->
+  <div class="main-content">
+
+    <div class="page-content">
+      <!-- px-0 باش يكون قدّ الصفحة بالضبط -->
+      <div class="container-fluid px-0">
+
+        <!-- start page title -->
+        <div class="row">
+          <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+              <h4 class="mb-sm-0">Annonces</h4>
+
+              <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                  <li class="breadcrumb-item"><a href="javascript: void(0);">Tables</a></li>
+                  <li class="breadcrumb-item active">Liste des Annonces</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- end page title -->
+
+        <!-- Content -->
+        <div class="page-wrap w-100">
+          <div class="card card-soft w-100">
+
+            <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <h5 class="mb-0">Liste des Annonces</h5>
+
+              <div class="input-group searchbar" style="max-width: 520px;">
+                <span class="input-group-text">🔎</span>
+                <input class="form-control" [(ngModel)]="searchText" (input)="search()"
+                  placeholder="Rechercher (nom / lieu / description / adhérant)">
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- باش ما يصيرش overflow أفقي -->
+              <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle w-100">
+                  <thead>
+                    <tr>
+                      <th style="width:80px">ID</th>
+                      <th>Nom</th>
+                      <th>Lieu</th>
+                      <th>Date</th>
+                      <th>Description</th>
+                      <th>Adhérant</th>
+                      <th style="width:160px">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr *ngFor="let a of filtered">
+                      <td>{{ a.id }}</td>
+                      <td>{{ a.nom }}</td>
+                      <td>{{ a.lieu }}</td>
+                      <td>{{ a.date }}</td>
+                      <td>{{ a.description }}</td>
+                      <td>{{ a.adherant?.nom }} {{ a.adherant?.prenom }}</td>
+                      <td>
+                        <button type="button" class="btn btn-sm btn-danger" (click)="delete(a.id)">Supprimer</button>
+                      </td>
+                    </tr>
+
+                    <tr *ngIf="filtered.length === 0">
+                      <td colspan="7" class="text-center text-muted">Aucun résultat</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ========================= -->
+          <!-- Modal Edit Annonce -->
+          <!-- ========================= -->
+          <div class="modal fade show" tabindex="-1" style="display:block; background: rgba(0,0,0,.5);"
+            *ngIf="showEdit">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+
+                <div class="modal-header">
+                  <h5 class="modal-title">Modifier Annonce</h5>
+                  <button type="button" class="btn-close" (click)="closeEdit()"></button>
+                </div>
+
+                <div class="modal-body">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label">Nom</label>
+                      <input class="form-control" [(ngModel)]="selected.nom" name="annonceNom">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Lieu</label>
+                      <input class="form-control" [(ngModel)]="selected.lieu" name="annonceLieu">
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label">Description</label>
+                      <textarea class="form-control" rows="4" [(ngModel)]="selected.description"
+                        name="annonceDesc"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" (click)="closeEdit()">Annuler</button>
+                  <button type="button" class="btn btn-success" (click)="saveEdit()">Enregistrer</button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- end page-wrap -->
+
+      </div>
+      <!-- container-fluid -->
+    </div>
+    <!-- End Page-content -->
+
+    <app-footer></app-footer>
+  </div>
+  <!-- end main content-->
+
+</div>
+<!-- END layout-wrapper -->

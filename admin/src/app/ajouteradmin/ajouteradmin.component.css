@@ -1,0 +1,36 @@
+/* ─── Ajouter Admin Form ─────────────────────────────────────── */
+
+/* Card top accent */
+:host ::ng-deep .card::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background: linear-gradient(135deg, #405189, #3577f1);
+}
+
+/* Form field layout improvement */
+:host ::ng-deep .row.gy-4>.col-md-6:first-child .form-control {
+    border-left: 3px solid rgba(64, 81, 137, .2);
+}
+
+:host ::ng-deep .row.gy-4>.col-md-6:last-child .form-control {
+    border-left: 3px solid rgba(53, 119, 241, .2);
+}
+
+/* Focus with brand color */
+:host ::ng-deep .form-control:focus {
+    border-left-color: #3577f1 !important;
+}
+
+/* Select styling */
+:host ::ng-deep .form-select {
+    cursor: pointer;
+}
+
+/* Submit button full width */
+:host ::ng-deep .btn-primary.w-100 {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}

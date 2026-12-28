@@ -1,0 +1,80 @@
+/* ─── List Annonces Page ─────────────────────────────────────── */
+
+/* Page header */
+:host ::ng-deep .page-title-box {
+    margin-bottom: 1.5rem;
+}
+
+/* Action bar */
+:host ::ng-deep .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+/* Table container */
+:host ::ng-deep .table-responsive {
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+}
+
+/* Annonce title column — bolder */
+:host ::ng-deep td:nth-child(2) {
+    font-weight: 500;
+    color: #1e2025;
+}
+
+/* Annonce description — ellipsis for long text */
+:host ::ng-deep td:nth-child(3) {
+    max-width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #6c757d;
+    font-size: 0.835rem;
+}
+
+/* Date column */
+:host ::ng-deep td:nth-child(4) {
+    white-space: nowrap;
+    font-size: 0.82rem;
+    color: #878a99;
+}
+
+/* Image thumbnail in table */
+:host ::ng-deep td img {
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+:host ::ng-deep td img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+}
+
+/* Row actions */
+:host ::ng-deep td .btn+.btn {
+    margin-left: 0.35rem;
+}
+
+:host ::ng-deep td .btn-success,
+:host ::ng-deep td .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+}
+
+/* Empty state */
+:host ::ng-deep tbody tr td[colspan] {
+    text-align: center;
+    padding: 3rem 1rem !important;
+    color: #878a99;
+    font-style: italic;
+}

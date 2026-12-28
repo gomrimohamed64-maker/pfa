@@ -1,0 +1,40 @@
+/* ─── Footer ─────────────────────────────────────────────────── */
+
+/* Footer container */
+:host ::ng-deep .footer {
+    border-top: 1px solid rgba(0, 0, 0, .04);
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, .6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Footer text */
+:host ::ng-deep .footer p,
+:host ::ng-deep .footer span {
+    font-size: 0.8rem;
+    color: #878a99;
+    margin: 0;
+}
+
+/* Footer links */
+:host ::ng-deep .footer a {
+    color: #405189;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+:host ::ng-deep .footer a:hover {
+    color: #3577f1;
+}
+
+/* Separator between left and right */
+:host ::ng-deep .footer .d-flex {
+    align-items: center;
+}
+
+/* Copyright year — subtle */
+:host ::ng-deep .footer .text-muted {
+    opacity: 0.7;
+}

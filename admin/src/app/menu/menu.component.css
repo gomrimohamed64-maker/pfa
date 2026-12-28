@@ -1,0 +1,90 @@
+/* ─── Sidebar Menu ───────────────────────────────────────────── */
+
+/* Sidebar container */
+:host ::ng-deep .app-menu {
+    background: linear-gradient(180deg, #1a1b2e 0%, #16213e 100%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+/* Logo Area */
+:host ::ng-deep .navbar-brand-box {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem 0;
+}
+
+:host ::ng-deep .logo-lg {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: white;
+    font-size: 1.25rem;
+}
+
+/* Menu items — smooth transitions */
+:host ::ng-deep .nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: 8px;
+    margin: 4px 12px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+:host ::ng-deep .nav-item .nav-link:hover {
+    color: white !important;
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(4px);
+}
+
+/* Active menu item — accent pill */
+:host ::ng-deep .nav-item .nav-link.active {
+    color: white !important;
+    background: var(--brand-primary) !important;
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.4);
+}
+
+:host ::ng-deep .nav-item .nav-link.active i {
+    color: white !important;
+}
+
+/* Menu icon */
+:host ::ng-deep .nav-link i {
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+:host ::ng-deep .nav-link:hover i {
+    color: white;
+}
+
+/* Menu group title */
+:host ::ng-deep .menu-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    padding: 1.5rem 1.5rem 0.5rem;
+}
+
+/* Scrollbar */
+:host ::ng-deep ::-webkit-scrollbar {
+    width: 5px;
+}
+
+:host ::ng-deep ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+:host ::ng-deep ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

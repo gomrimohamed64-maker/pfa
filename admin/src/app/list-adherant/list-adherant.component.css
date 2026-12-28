@@ -1,0 +1,80 @@
+/* ─── List Adhérant Page ─────────────────────────────────────── */
+
+/* Page header */
+:host ::ng-deep .page-title-box {
+    margin-bottom: 1.5rem;
+}
+
+/* Action bar */
+:host ::ng-deep .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+/* Add button */
+:host ::ng-deep .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Table container */
+:host ::ng-deep .table-responsive {
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+}
+
+/* Row actions */
+:host ::ng-deep td .btn+.btn {
+    margin-left: 0.35rem;
+}
+
+:host ::ng-deep td .btn-success,
+:host ::ng-deep td .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+}
+
+/* Adherant info — email column subtle */
+:host ::ng-deep td a[href^="mailto:"] {
+    color: #405189;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+:host ::ng-deep td a[href^="mailto:"]:hover {
+    color: #3577f1;
+    text-decoration: underline;
+}
+
+/* Phone number styling */
+:host ::ng-deep td a[href^="tel:"] {
+    color: #495057;
+    text-decoration: none;
+    font-family: 'Inter', monospace;
+    letter-spacing: 0.02em;
+}
+
+/* Empty state */
+:host ::ng-deep tbody tr td[colspan] {
+    text-align: center;
+    padding: 3rem 1rem !important;
+    color: #878a99;
+    font-style: italic;
+}
+
+/* Modal form */
+:host ::ng-deep .modal-body .row>div {
+    margin-bottom: 0.75rem;
+}
